@@ -2,23 +2,23 @@
   "canonical_source": "plugins/claude-code/scholialang/skills",
   "do_not_edit": true,
   "generated_by": "scripts/materialize_skills.py",
-  "generator_version": "0.7.3",
+  "generator_version": "0.8.0rc1",
   "grammar_version": "0.7.0",
   "regenerate": "python3 scripts/materialize_skills.py --root <checkout>",
   "schema_version": 1,
   "skills": {
     "scholialang-doctor": {
       "files": {
-        "SKILL.md": "3b53d8a2de22c26de869518a26fb2083e4c707c3617e0f5c73c31aee929307ec",
+        "SKILL.md": "2a6c39943389d3a944bf0bf250a5458f5e07f75aa65e0a913d936b760bc44880",
         "agents/openai.yaml": "f4880438cef223d68e27e67c4da3aed6d6bc98f8f6fe226287dc38d2ab8ea5df",
-        "scripts/scholia_doctor.py": "f68cb63f3dc63ca5950abc3cdef40639078380f7d46b221da30ae40d4a0d66f1"
+        "scripts/scholia_doctor.py": "124927f397dbf3bb4be1af270bba430619cb750f6ccd5a9e3fab56ee5e77a855"
       }
     },
     "scholialang-verify": {
       "files": {
-        "SKILL.md": "36b21b94b15a201dcfa8fa40e68e53cf3e408bd2e05520f8aff4a7af5fe42bb6",
+        "SKILL.md": "82f5a8cc546e2d7f46503513746c2ca870375b0f75c072dd85a033f900d086ff",
         "agents/openai.yaml": "c8c3f42d2defba0acc168256b45deecbb9225d609811bad66903683dbb34f739",
-        "scripts/scholia_verify.py": "c0a16704d0917d7592067b709acd42336bb21f662ada34aa2a686b2efcd1b502"
+        "scripts/scholia_verify.py": "2f7a275320bd6a4f140f6ab80ab19e3ffade4f4c650ea2c4758f4c85e0f39621"
       }
     }
   }

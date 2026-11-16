@@ -485,11 +485,11 @@ class EventRef(Atom):
     kind: ClassVar[str] = "EventRef"
 
 
-# ── v0.7.3-candidate — proposed semantic kinds (grammar 0.7.0) ───────
+# ── v0.8.0rc1 — proposed semantic kinds (grammar 0.7.0) ───────
 #
 # Map / Event / Task are the three PROPOSED additive kinds from
 # SCHOLIA_v0.7_SPEC.md (scholialang-spec, grammar 0.7.0 / package
-# 0.7.3). They are declarative semantics only: constructing, parsing,
+# 0.8.0rc1). They are declarative semantics only: constructing, parsing,
 # validating, hashing, or serializing one NEVER executes work,
 # dereferences an opaque correlator, or grants authority. They carry
 # no nested child atoms in this revision, and each REQUIRES a
@@ -724,7 +724,7 @@ _ATOM_CLASSES: dict[str, type[Atom]] = {
     "Effect": Effect,
     "Ref": Ref,
     "Meta": Meta,
-    # v0.7.3-candidate — proposed additive semantic kinds (grammar 0.7.0).
+    # v0.8.0rc1 — proposed additive semantic kinds (grammar 0.7.0).
     "Map": Map,
     "Event": Event,
     "Task": Task,
@@ -1079,7 +1079,7 @@ KIND_SPECIFIC_FIELDS: dict[str, tuple[str, ...]] = {
     "Effect": ("effect_kind",),
     "Ref": ("ref_type", "target"),
     "Meta": ("criticality",),
-    # v0.7.3-candidate — proposed semantic kinds.
+    # v0.8.0rc1 — proposed semantic kinds.
     "Map": ("value_type", "entries"),
     "Event": (
         "source",
@@ -1177,13 +1177,13 @@ def wire_name_for(kind: str, py_field: str) -> str:
 # constants are imported by parser/validator/tests so the canonical
 # set lives in one place. Bumping a set requires a spec doc update.
 
-SCHOLIA_VALIDATOR_VERSION: str = "0.7.3"
+SCHOLIA_VALIDATOR_VERSION: str = "0.8.0rc1"
 
 # ── v0.7 — grammar profiles (package and grammar are separate axes) ──
 #
 # The GRAMMAR revision is 0.7.0 — the closed atom catalog grows from 32
 # to 35, so claiming the unchanged 0.6.2 grammar would be misleading.
-# The PACKAGE version is 0.7.3 (SCHOLIA_VALIDATOR_VERSION above); the
+# The PACKAGE version is 0.8.0rc1 (SCHOLIA_VALIDATOR_VERSION above); the
 # two move on separate axes on purpose. A consumer crossing a negotiated
 # boundary selects a profile explicitly; the validator rejects new kinds
 # under the legacy 0.6.2 profile and rejects unknown profiles with a

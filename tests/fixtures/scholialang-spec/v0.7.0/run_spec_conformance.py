@@ -1,6 +1,6 @@
 """Run scholialang against scholialang-spec examples and rule fixtures.
 
-v0.7.3 adds an explicit decoder for the self-describing semantic suite
+v0.8.0rc1 adds an explicit decoder for the self-describing semantic suite
 (``suite_schema: semantic-atoms.v1`` under ``conformance/v0.7/``). It
 dispatches parse-phase versus validate-phase negative expectations
 correctly and FAILS CLOSED on: an unknown conformance JSON schema, a

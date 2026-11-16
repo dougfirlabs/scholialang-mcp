@@ -28,11 +28,11 @@ HOSTS = ("claude-code", "codex", "ollama")
 
 def test_accepted_artifact_and_license_identity():
     receipt = verify(ROOT)
-    assert receipt["commit"] == "9a86a4645c49074c4a415ade01093bff0e2ca70c"
-    assert receipt["validator_version"] == "0.7.3"
+    assert receipt["commit"] == "d5610e3f1f6e695e62956e63f6a7f28b576facb1"
+    assert receipt["validator_version"] == "0.8.0rc1"
     assert receipt["grammar_version"] == "0.7.0"
-    assert receipt["artifacts"]["scholialang-0.7.3-py3-none-any.whl"] == (
-        "76c9e9a15cb3039bcf59a63b4727271cc9933745eecd4280712c5df65616317a"
+    assert receipt["artifacts"]["scholialang-0.8.0rc1-py3-none-any.whl"] == (
+        "5b6a6ec4c3933983c7302759db4708b7690d52dc5404263085c3bab87bbf7a15"
     )
     for host in HOSTS:
         vendor = ROOT / "plugins" / host / "scholialang/scripts/_scholia_vendored"
@@ -45,7 +45,7 @@ def test_accepted_artifact_and_license_identity():
 
 def test_corrupted_artifact_is_rejected(tmp_path):
     shutil.copytree(ROOT / "vendor", tmp_path / "vendor")
-    wheel = tmp_path / "vendor/core/scholialang-0.7.3-py3-none-any.whl"
+    wheel = tmp_path / "vendor/core/scholialang-0.8.0rc1-py3-none-any.whl"
     wheel.write_bytes(wheel.read_bytes() + b"tampered")
     with pytest.raises(ValueError, match="artifact hash mismatch"):
         verify(tmp_path)
@@ -57,7 +57,7 @@ def test_semantic_corpus_identity():
     for name, digest in upstream["files"].items():
         assert hashlib.sha256((FIXTURES / name).read_bytes()).hexdigest() == digest
     assert upstream["files"]["semantic_atoms.json"] == (
-        "8ef6db811290522e6234fbc9d1b748d567aaa3b78f86c536527c98e77a8f3a6e"
+        "8afc8c9541e5e12ff85fae88802ff53b3929cd91c12765bee9ac5270258e7d59"
     )
 
 
@@ -75,7 +75,7 @@ host, isolated, fixtures = sys.argv[1:]
 if host != 'installed':
     sys.path.insert(0, isolated)
 from scholialang import atoms, parser, serializer, validator
-assert atoms.SCHOLIA_VALIDATOR_VERSION == '0.7.3'
+assert atoms.SCHOLIA_VALIDATOR_VERSION == '0.8.0rc1'
 assert atoms.SCHOLIA_GRAMMAR_VERSION == '0.7.0'
 assert len(atoms.ATOM_KINDS) == 35
 if host != 'installed':
@@ -102,10 +102,10 @@ def test_installed_core_serializer_and_yaml_closure():
     import scholialang_mcp
     import yaml
 
-    assert importlib.metadata.version("scholialang") == scholialang.__version__ == "0.7.3"
-    assert importlib.metadata.version("scholialang-mcp") == scholialang_mcp.__version__ == "0.7.3"
+    assert importlib.metadata.version("scholialang") == scholialang.__version__ == "0.8.0rc1"
+    assert importlib.metadata.version("scholialang-mcp") == scholialang_mcp.__version__ == "0.8.0rc1"
     assert importlib.metadata.version("PyYAML") == yaml.__version__
-    with zipfile.ZipFile(ROOT / "vendor/core/scholialang-0.7.3-py3-none-any.whl") as wheel:
+    with zipfile.ZipFile(ROOT / "vendor/core/scholialang-0.8.0rc1-py3-none-any.whl") as wheel:
         package = Path(scholialang.__file__).parent
         for name in wheel.namelist():
             if name.startswith("scholialang/") and name.endswith(".py"):

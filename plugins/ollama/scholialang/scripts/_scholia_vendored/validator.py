@@ -12,12 +12,12 @@ REFER-linked results across Step boundaries. v0.7.1 adds the additive
 hard-fail, vacuous when the attribute is absent, and purely structural -- it
 never recomputes a digest against source.
 
-``SCHOLIA_VALIDATOR_VERSION`` tracks the package version and reads ``0.7.2``.
+``SCHOLIA_VALIDATOR_VERSION`` tracks the package version and reads ``0.8.0rc1``.
 It was versioned separately through 0.6.2; as of the 0.7.1 synchronized suite
 release the two move together, so a reader can map a validation result straight
 onto an installed package. The shared spec conformance corpus is a separate
-axis and is still cut at v0.6.2 -- an additive rule revision must keep passing
-it byte-for-byte. ``tests/unit/scholia/test_release_versions.py`` enforces the
+axis: the legacy v0.6.2 corpus must keep passing byte-for-byte, and the
+v0.7 semantic suite (grammar 0.7.0) is run alongside it. ``tests/unit/scholia/test_release_versions.py`` enforces the
 package-side parity.
 
 Each rule is its own pure function for unit-testability. They all
@@ -120,7 +120,7 @@ RULE_CANONICAL_ID_WELL_FORMED = "canonical_id_well_formed"
 # absent). See docs/scholia/FINGERPRINT.md §3.
 RULE_FINGERPRINT_WELL_FORMED = "fingerprint_well_formed"
 
-# v0.7.3-candidate — proposed Map/Event/Task semantic rules (hard-fail,
+# v0.8.0rc1 — proposed Map/Event/Task semantic rules (hard-fail,
 # vacuous when no semantic atom is present). The first three mirror the
 # parse-phase structural strictness for Python-constructed atoms.
 RULE_SEMANTIC_CHILDREN_EMPTY = "semantic_children_empty"
@@ -1574,7 +1574,7 @@ def check_min_confidence_ceiling(
     return warnings
 
 
-# ── v0.7.3-candidate — Map/Event/Task semantic rules ─────────────────
+# ── v0.8.0rc1 — Map/Event/Task semantic rules ─────────────────
 #
 # All rules are vacuous when the trace carries no semantic atom, so
 # legacy traces validate byte-identically to 0.7.2 behavior. Reference
@@ -2259,7 +2259,7 @@ _RULES: tuple[
     (RULE_CRITICALITY_NON_DECREASING, check_criticality_non_decreasing),
     (RULE_CANONICAL_ID_WELL_FORMED, check_canonical_id_well_formed),
     (RULE_FINGERPRINT_WELL_FORMED, check_fingerprint_well_formed),
-    # v0.7.3-candidate — Map/Event/Task semantic rules. The structure
+    # v0.8.0rc1 — Map/Event/Task semantic rules. The structure
     # check can emit three rule names (children/operators/entries-shape
     # mirrors); it is registered under the children rule and its errors
     # are re-bucketed by their own rule names in validate().

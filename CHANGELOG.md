@@ -1,5 +1,50 @@
 # Changelog
 
+## v0.8.0rc1 (release candidate — pre-release)
+
+First release candidate for 0.8.0, published (when Gate 2 approves) as a
+pre-release: stable installs keep resolving to 0.7.2. Prepared as "0.7.3"
+(never tagged or released) and renumbered because it is not purely additive.
+Released together with scholialang 0.8.0rc1 (grammar 0.7.0).
+
+### Upgrading — stricter behaviours
+
+- `scholia_dag_finish_session` with `kind=Concluding` now requires an
+  `outcome`, and an `outcome` must reference an existing in-trace premise;
+  the server no longer fabricates a premise atom. Both cases fail closed.
+- The plugin accepts an installed `scholialang` engine only on an exact
+  version-string match (`0.8.0rc1`, pre-release suffix included) plus a
+  source-hash match against the vendored receipt (previously `>=` a floor);
+  otherwise it uses the vendored snapshot.
+- The core dependency is pinned exactly: `scholialang==0.8.0rc1` (was
+  `>=0.7.2,<0.8`).
+- Inherited from core 0.8.0rc1: `Registry.put` raises
+  `CanonicalCollisionError` on a differing canonical payload, and the
+  JSON/YAML loaders reject duplicate keys and `NaN`/`Infinity`.
+
+### Changes
+
+- Vendor the hash-verified scholialang 0.8.0rc1 wheel and sdist (plus the
+  unchanged PyYAML 6.0.3 wheelhouse) in `vendor/core`, with receipts in
+  `vendor/core/RECEIPT.json`, each host's `_scholia_vendored/UPSTREAM.json`
+  and `docs/receipts/core-0.8.0rc1.md`; offline install via
+  `--require-hashes`.
+- Validate the Scholia v0.7.0 grammar: the new `Map`, `Event` and `Task`
+  kinds (35-kind catalog), with the legacy 0.6.2 profile retained; the
+  204-case v0.7 semantic conformance corpus runs against the installed engine
+  and every host snapshot.
+- Opt-in adapter layer (off by default, host-injected only, `adapters`
+  extra): MCP Tasks extension, event subscriptions, Heartbeat 0.1,
+  idempotency keys, and a durable capability store. Shipped launchers inject
+  none; there is no HTTP transport. MCP protocol support (2026-07-28 plus the
+  2025-06-18 / 2025-03-26 / 2024-11-05 legacy versions) is unchanged since
+  0.7.0.
+- Routing hardening: malformed (object/array/null) request ids, methods and
+  tool names are rejected before routing instead of terminating stdio.
+- LSP: full-document `didChange`/`didClose` (MVP scope).
+- Marketplace copy now names the Scholia v0.7.0 grammar (it still said
+  v0.6.2).
+
 ## v0.7.2
 
 - Repair the public DAG-to-grammar contract: XML exports now use canonical

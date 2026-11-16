@@ -31,7 +31,7 @@ assert _SPEC is not None and _SPEC.loader is not None
 verify = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(verify)
 
-RELEASE = "0.7.3"
+RELEASE = "0.8.0rc1"
 GRAMMAR = "0.7.0"
 
 PLUGIN_SCENARIO_IDS = [s["id"] for s in verify.MANIFEST if "canonical-plugin" in s["arms"]]

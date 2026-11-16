@@ -10,8 +10,8 @@ from pathlib import Path
 import scholialang_mcp
 
 
-PACKAGE_VERSION = "0.7.3"
-SCHOLIA_VERSION = "0.7.3"
+PACKAGE_VERSION = "0.8.0rc1"
+SCHOLIA_VERSION = "0.8.0rc1"
 ROOT = Path(__file__).resolve().parents[1]
 
 

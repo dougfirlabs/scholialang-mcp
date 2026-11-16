@@ -38,7 +38,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-GATE_VERSION = "0.7.3"
+GATE_VERSION = "0.8.0rc1"
 SCHEMA_VERSION = 1
 STABLE_GRAMMAR_VERSION = "0.7.0"
 

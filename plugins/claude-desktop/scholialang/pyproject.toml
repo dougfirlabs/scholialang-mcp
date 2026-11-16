@@ -1,6 +1,6 @@
 [project]
 name = "scholialang-claude-desktop"
-version = "0.7.3"
+version = "0.8.0rc1"
 description = "Bundled local Scholialang MCP server for Claude Desktop"
 requires-python = ">=3.11,<4.0"
 dependencies = ["PyYAML>=6.0"]

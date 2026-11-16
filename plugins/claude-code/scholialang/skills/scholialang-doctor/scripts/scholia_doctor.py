@@ -34,10 +34,10 @@ import tomllib
 from importlib.metadata import Distribution
 from pathlib import Path
 
-DOCTOR_VERSION = "0.7.3"
+DOCTOR_VERSION = "0.8.0rc1"
 SCHEMA_VERSION = 1
 # The stable Scholia language grammar. The implementation release (package,
-# plugin, vendored validator) is a DISTINCT axis: release 0.7.3 implements
+# plugin, vendored validator) is a DISTINCT axis: release 0.8.0rc1 implements
 # grammar v0.7.0. That relationship is expected alignment, never a downgrade.
 STABLE_GRAMMAR_VERSION = "0.7.0"
 

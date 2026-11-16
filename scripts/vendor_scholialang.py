@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 
-RELEASE_VERSION = "0.7.3"
+RELEASE_VERSION = "0.8.0rc1"
 SOURCE_FILES = {
     "atoms.py": "src/scholialang/atoms.py",
     "parser.py": "src/scholialang/parser.py",
@@ -99,10 +99,10 @@ def main() -> int:
     provenance_files: dict[str, dict[str, str]] = {}
     for name, source_path in SOURCE_FILES.items():
         source = _git(source_repo, "show", f"{commit}:{source_path}")
-        with zipfile.ZipFile(artifact_dir / "scholialang-0.7.3-py3-none-any.whl") as wheel:
+        with zipfile.ZipFile(artifact_dir / f"scholialang-{RELEASE_VERSION}-py3-none-any.whl") as wheel:
             wheel_source = wheel.read(f"scholialang/{name}")
-        with tarfile.open(artifact_dir / "scholialang-0.7.3.tar.gz") as sdist:
-            member = sdist.extractfile(f"scholialang-0.7.3/{source_path}")
+        with tarfile.open(artifact_dir / f"scholialang-{RELEASE_VERSION}.tar.gz") as sdist:
+            member = sdist.extractfile(f"scholialang-{RELEASE_VERSION}/{source_path}")
             assert member is not None
             sdist_source = member.read()
         if source != wheel_source or source != sdist_source:

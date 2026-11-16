@@ -42,9 +42,9 @@ import sys
 import tomllib
 from pathlib import Path
 
-VERIFY_VERSION = "0.7.3"
+VERIFY_VERSION = "0.8.0rc1"
 SCHEMA_VERSION = 1
-# The stable Scholia language grammar. Release 0.7.3 implements grammar
+# The stable Scholia language grammar. Release 0.8.0rc1 implements grammar
 # v0.7.0 — distinct axes, expected alignment, never a downgrade.
 STABLE_GRAMMAR_VERSION = "0.7.0"
 SKILL_NAME = "scholialang-verify"

@@ -29,7 +29,7 @@ assert _SPEC is not None and _SPEC.loader is not None
 mat = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(mat)
 
-RELEASE = "0.7.3"
+RELEASE = "0.8.0rc1"
 GRAMMAR = "0.7.0"
 
 
@@ -223,11 +223,11 @@ def test_mismatched_metadata_version_is_rejected(tmp_path):
     checkout = _copy_skills(tmp_path / "checkout")
     path = _canonical_skill_md(checkout, "scholialang-verify")
     path.write_text(
-        path.read_text(encoding="utf-8").replace('version: "0.7.3"', 'version: "0.7.1"', 1),
+        path.read_text(encoding="utf-8").replace('version: "0.8.0rc1"', 'version: "0.7.1"', 1),
         encoding="utf-8",
     )
     issues = mat.validate_skill(checkout, "scholialang-verify")
-    assert any("metadata.version must be '0.7.3'" in issue for issue in issues)
+    assert any("metadata.version must be '0.8.0rc1'" in issue for issue in issues)
 
 
 def test_broken_relative_script_reference_is_rejected(tmp_path):

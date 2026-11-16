@@ -36,18 +36,18 @@ This repo provides:
 
 The repo is intentionally separate from `scholialang`, which contains the
 language model, parser, validator, and serializers. This package depends on
-`scholialang==0.7.3` and tracks the `scholialang-spec` additive
+`scholialang==0.8.0rc1` and tracks the `scholialang-spec` additive
 `fingerprint=` contract (over the v0.6.2 shared conformance corpus).
 
-> **Two version axes:** `0.7.3` is the Python package/plugin release. `v0.7.0`
-> is the Scholia language grammar it implements. References to “v0.6”
-> in grammar documentation do not mean that an older `0.6.x` package is
-> installed. Public UI and bundle copy should always name both axes.
+> **Two version axes:** `0.8.0rc1` is the Python package/plugin release (a
+> pre-release; stable remains `0.7.2`). `v0.7.0` is the Scholia language
+> grammar it implements. References to “v0.6” or “v0.7” in grammar
+> documentation name the grammar, not an installed package version. Public UI and bundle copy should always name both axes.
 
 ## Install
 
-For this unpublished candidate, the accepted core and its PyYAML dependency
-are retained in `vendor/core`. See the [input receipt](docs/receipts/core-0.7.3.md)
+For this release candidate, the relabelled core and its PyYAML dependency
+are retained in `vendor/core`. See the [input receipt](docs/receipts/core-0.8.0rc1.md)
 for a hash-checked local installation and rollback instructions.
 
 For agent hosts, install the host plugin first. The plugins bundle the stdio MCP

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "suite_schema": "semantic-atoms.v1",
   "spec_version": "0.7.0-proposed",
-  "package_version": "0.7.3-candidate",
+  "package_version": "0.8.0rc1",
   "status": "proposed",
   "title": "Scholia v0.7 proposed Map/Event/Task semantic conformance suite",
   "description": "Self-describing positive and negative fixtures for the proposed additive Map/Event/Task contract (SCHOLIA_v0.7_SPEC.md). Each case declares its input format, payload, and — for negative cases — the expected failure phase (parse: the input never becomes an atom; validate: a constructed atom or trace is rejected) plus the proposed rule code and a required diagnostic subset. Positive cases declare round-trip (XML→JSON→YAML→XML semantic equality, IDs/canonical IDs/typed values retained, children empty) and repeated-canonical-JSON stability expectations, and optionally a canonical-identity relation between named atoms. Implementations claiming the proposed contract execute every case with zero skips; case counts are pinned in coverage and may not shrink silently. Nothing in this suite executes work: parsing or validating a Task never starts one, and opaque external/runtime correlators are never dereferenced.",

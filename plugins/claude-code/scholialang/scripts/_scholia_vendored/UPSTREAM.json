@@ -2,18 +2,18 @@
   "artifacts": {
     "pyyaml-6.0.3-py3-none-any.whl": "313f164096b8f47badd9de8fcec66acf1cb59145c191e71249f3dd60497d2297",
     "pyyaml-6.0.3.tar.gz": "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
-    "scholialang-0.7.3-py3-none-any.whl": "76c9e9a15cb3039bcf59a63b4727271cc9933745eecd4280712c5df65616317a",
-    "scholialang-0.7.3.tar.gz": "45c710fe24f1713ae54a57740b991b506dbb124af36c8ca0698a70f54915e88d"
+    "scholialang-0.8.0rc1-py3-none-any.whl": "5b6a6ec4c3933983c7302759db4708b7690d52dc5404263085c3bab87bbf7a15",
+    "scholialang-0.8.0rc1.tar.gz": "8a58307f50ce5916c1fcd535b0b0df39f41c32090d82a8ea8171ec9c36e21f9f"
   },
-  "commit": "9a86a4645c49074c4a415ade01093bff0e2ca70c",
+  "commit": "d5610e3f1f6e695e62956e63f6a7f28b576facb1",
   "dependencies": [
     "PyYAML>=6.0"
   ],
   "files": {
     "atoms.py": {
       "source_path": "src/scholialang/atoms.py",
-      "source_sha256": "7f293758f4ed8c2353e45653b2f9c34dded79a0871b6a610c52bba278d3a63eb",
-      "vendored_sha256": "7f293758f4ed8c2353e45653b2f9c34dded79a0871b6a610c52bba278d3a63eb"
+      "source_sha256": "68deacfcaada6c629a7644f16f12614865117b7dacba0f1cad3eff9aaa9bc7d6",
+      "vendored_sha256": "68deacfcaada6c629a7644f16f12614865117b7dacba0f1cad3eff9aaa9bc7d6"
     },
     "parser.py": {
       "source_path": "src/scholialang/parser.py",
@@ -27,8 +27,8 @@
     },
     "validator.py": {
       "source_path": "src/scholialang/validator.py",
-      "source_sha256": "408c0ae870781e22e87241e706813fad6d0bf7f76732808a1311e9331e4946c2",
-      "vendored_sha256": "41e949d720a3b8a70c9efc25dfa4e766753c44dedbfafbe5c632a6e204069ac4"
+      "source_sha256": "79fc42ad0df6844abc6140f74427f650cd56c3be29724a4487d5a1c2eeaa5665",
+      "vendored_sha256": "5d3b3f579a33eecd69f442366004a69ac78d26adf949ac9551b2abec2def3a84"
     }
   },
   "grammar_version": "0.7.0",
@@ -59,5 +59,5 @@
   "license": "MIT OR Apache-2.0",
   "schema": 1,
   "source": "https://github.com/dougfirlabs/scholialang",
-  "validator_version": "0.7.3"
+  "validator_version": "0.8.0rc1"
 }

@@ -1,23 +1,24 @@
 {
-  "acceptance_receipt_sha256": "c663a2d0c1df74a6cbe227f377a6b3d3329be41ed25ade237ee7cbd1924ffd20",
-  "acceptance_scope": "j04 core semantic contract; consumer integration eligible, protected merges/releases held",
+  "acceptance_receipt_sha256": null,
+  "acceptance_scope": "0.8.0rc1 relabel of the j04-accepted core 0.7.3 (efa41c0 + README merge 80762b2 + version relabel); artifacts built from a git archive of the recorded commit; fresh A3 runs recorded outside the repo; acceptance receipt pending A5 review; publication held for Gate 2",
   "artifacts": {
     "pyyaml-6.0.3-py3-none-any.whl": "313f164096b8f47badd9de8fcec66acf1cb59145c191e71249f3dd60497d2297",
     "pyyaml-6.0.3.tar.gz": "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
-    "scholialang-0.7.3-py3-none-any.whl": "76c9e9a15cb3039bcf59a63b4727271cc9933745eecd4280712c5df65616317a",
-    "scholialang-0.7.3.tar.gz": "45c710fe24f1713ae54a57740b991b506dbb124af36c8ca0698a70f54915e88d"
+    "scholialang-0.8.0rc1-py3-none-any.whl": "5b6a6ec4c3933983c7302759db4708b7690d52dc5404263085c3bab87bbf7a15",
+    "scholialang-0.8.0rc1.tar.gz": "8a58307f50ce5916c1fcd535b0b0df39f41c32090d82a8ea8171ec9c36e21f9f"
   },
-  "commit": "9a86a4645c49074c4a415ade01093bff0e2ca70c",
+  "commit": "d5610e3f1f6e695e62956e63f6a7f28b576facb1",
   "dependencies": [
     "PyYAML>=6.0"
   ],
   "grammar_version": "0.7.0",
   "license": "MIT OR Apache-2.0",
-  "rollback_commit": "dbe66e98168c03905176c695e4abde596e81af21",
+  "predecessor_acceptance_receipt_sha256": "c663a2d0c1df74a6cbe227f377a6b3d3329be41ed25ade237ee7cbd1924ffd20",
+  "rollback_commit": "c7324796ecd17b45196d9052278702a048cb55fe",
   "schema": 1,
   "source": "https://github.com/dougfirlabs/scholialang",
-  "spec_commit": "4e19eae3e55566dac450c0dbf7bcba03d12afc50",
-  "validator_version": "0.7.3",
+  "spec_commit": "97ae5f9958202e1195d134aecbc0b27534798d12",
+  "validator_version": "0.8.0rc1",
   "yaml": {
     "build": "PYYAML_FORCE_LIBYAML=0 python setup.py --without-libyaml bdist_wheel",
     "build_setuptools": "84.0.0",
