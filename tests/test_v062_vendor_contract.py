@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Vendored validator engine: re-vendored from the accepted scholialang 0.8.0rc1
 # release commit (canonical reference-target and collision-identity fix).
 VENDORED_VALIDATOR_VERSION = "0.8.0rc1"
-SCHOLIALANG_COMMIT = "9a86a4645c49074c4a415ade01093bff0e2ca70c"
+SCHOLIALANG_COMMIT = "d5610e3f1f6e695e62956e63f6a7f28b576facb1"
 # Shared action_recorded conformance corpus: unchanged, still cut at spec
 # v0.6.2 (fingerprint fixtures live separately in scholialang-spec).
 SPEC_CORPUS_VERSION = "0.6.2"

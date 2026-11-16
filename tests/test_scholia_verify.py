@@ -414,7 +414,7 @@ def test_skill_frontmatter_declares_release_and_grammar_axes():
     }
     allowed = {"name", "description", "license", "allowed-tools", "metadata", "compatibility"}
     assert {"name", "description"} <= top_level_keys <= allowed
-    assert re.search(r'^\s+version:\s*"0\.7\.3"\s*$', block, re.MULTILINE)
+    assert re.search(r'^\s+version:\s*"0\.8\.0rc1"\s*$', block, re.MULTILINE)
     assert re.search(r'^\s+grammar:\s*"0\.7\.0"\s*$', block, re.MULTILINE)
     assert verify.VERIFY_VERSION == RELEASE
     assert verify.STABLE_GRAMMAR_VERSION == GRAMMAR
