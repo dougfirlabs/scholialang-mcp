@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "scholialang",
+  "displayName": "Scholialang",
+  "version": "0.7.2",
+  "description": "Local structured-reasoning DAG, auto-emit session tracing, live exhaust capture, and stable Scholia v0.6.2 grammar validation.",
+  "logo": "assets/scholialang.svg",
+  "suggestedPrompts": [
+    "Start a Scholialang trace for this project.",
+    "Lint this Scholia snippet against the stable Scholia v0.6.2 language grammar.",
+    "Summarize my recent Scholialang traces."
+  ],
+  "author": {
+    "name": "Doug Fir Labs",
+    "url": "https://scholialang.org/"
+  },
+  "homepage": "https://scholialang.org/",
+  "repository": "https://github.com/dougfirlabs/scholialang-mcp",
+  "license": "MIT",
+  "keywords": [
+    "scholialang",
+    "mcp",
+    "trace",
+    "antigravity",
+    "structured-reasoning",
+    "validator",
+    "dag"
+  ]
+}
