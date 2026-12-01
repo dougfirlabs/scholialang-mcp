@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Sync the canonical plugin MCP server + vendored validator to every plugin
-# variant. The three plugin servers MUST stay byte-identical — enforced by
-# test_all_plugin_servers_share_same_validator_engine. Claude Code is the
-# canonical copy (it has first-class lifecycle hooks); edit it, then run this
-# to propagate to the Codex and Ollama variants.
+# variant. All plugin servers MUST stay byte-identical — enforced by
+# test_plugin_copies_are_byte_identical_to_canonical. Claude Code is the
+# canonical copy; edit it, then run this to propagate to the Antigravity,
+# Codex, and Ollama variants.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 canonical="$repo_root/plugins/claude-code/scholialang/scripts"
 targets=(
+  "$repo_root/plugins/antigravity/scholialang/scripts"
   "$repo_root/plugins/codex/scholialang/scripts"
   "$repo_root/plugins/ollama/scholialang/scripts"
 )
@@ -23,4 +24,6 @@ for dst in "${targets[@]}"; do
   fi
   echo "synced -> ${dst#"$repo_root/"}"
 done
+cp "$canonical/scholialang_webview_server.py" "$repo_root/plugins/antigravity/scholialang/scripts/scholialang_webview_server.py"
+echo "synced webview -> plugins/antigravity/scholialang/scripts"
 echo "done"

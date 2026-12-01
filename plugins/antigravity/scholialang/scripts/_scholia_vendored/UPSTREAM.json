@@ -1,0 +1,41 @@
+{
+  "commit": "c6ff32a5b028ac40fd1c12303c3eb37700f51dca",
+  "files": {
+    "atoms.py": {
+      "source_path": "src/scholialang/atoms.py",
+      "source_sha256": "b7ede1fc56865b05774a5e25fb3825fd7dad08b2ab69df3d8ecd489b6850ee0d",
+      "vendored_sha256": "b7ede1fc56865b05774a5e25fb3825fd7dad08b2ab69df3d8ecd489b6850ee0d"
+    },
+    "parser.py": {
+      "source_path": "src/scholialang/parser.py",
+      "source_sha256": "69ba81f85802c64a465c6b8e10e445ee30a66d1dc7efce21918b71a45a17db20",
+      "vendored_sha256": "e126c6a785958f586e724dbf86074903e75aef960ec99b04367ab07f1c199431"
+    },
+    "validator.py": {
+      "source_path": "src/scholialang/validator.py",
+      "source_sha256": "6a86e0556967bd340ed3e60707c4301b8839e72cfb98ff218ea605793968cd9b",
+      "vendored_sha256": "9d00ed09205dee74d8d415ae3cce1b695e6f9d593849180b9e58bc92dfea9942"
+    }
+  },
+  "import_rewrites": {
+    "parser.py": [
+      {
+        "from": "from scholialang.atoms import (",
+        "to": "from .atoms import ("
+      },
+      {
+        "from": "from scholialang import atoms as _atoms_module",
+        "to": "from . import atoms as _atoms_module"
+      }
+    ],
+    "validator.py": [
+      {
+        "from": "from scholialang.atoms import (",
+        "to": "from .atoms import ("
+      }
+    ]
+  },
+  "schema": 1,
+  "source": "https://github.com/dougfirlabs/scholialang",
+  "validator_version": "0.7.2"
+}

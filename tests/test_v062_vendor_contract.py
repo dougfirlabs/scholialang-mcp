@@ -25,7 +25,7 @@ SCHOLIALANG_COMMIT = "c6ff32a5b028ac40fd1c12303c3eb37700f51dca"
 # v0.6.2 (fingerprint fixtures live separately in scholialang-spec).
 SPEC_CORPUS_VERSION = "0.6.2"
 SPEC_COMMIT = "eb238069df1c907674f688a46fa23b8179263e1a"
-HOSTS = ("claude-code", "codex", "ollama")
+HOSTS = ("claude-code", "antigravity", "codex", "ollama")
 VENDOR_FILES = ("atoms.py", "parser.py", "validator.py", "UPSTREAM.json")
 
 

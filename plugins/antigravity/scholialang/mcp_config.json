@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "scholialang": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/scholialang_mcp_server.py"
+      ],
+      "env": {
+        "SCHOLIA_HOST": "antigravity"
+      }
+    }
+  }
+}

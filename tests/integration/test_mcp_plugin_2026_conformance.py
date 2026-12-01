@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = ROOT / "plugins" / "claude-code" / "scholialang" / "scripts" / "scholialang_mcp_server.py"
 GENERATED = (
+    ROOT / "plugins" / "antigravity" / "scholialang" / "scripts" / "scholialang_mcp_server.py",
     ROOT / "plugins" / "codex" / "scholialang" / "scripts" / "scholialang_mcp_server.py",
     ROOT / "plugins" / "ollama" / "scholialang" / "scripts" / "scholialang_mcp_server.py",
 )

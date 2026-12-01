@@ -22,13 +22,14 @@ This repo provides:
 
 - an MCP server exposing Scholia atlas lookup tools over stdio
 - an MVP LSP server for editor navigation in `.scholia` traces
-- provider stubs for Claude, Codex, Ollama, and OpenAI host adapters
-- **three release-ready plugins** for the major coding harnesses, each
+- provider stubs for Antigravity, Claude, Codex, Ollama, and OpenAI host adapters
+- **four release-ready plugins** for the major coding harnesses, each
   with the same stdio MCP server, the same SQLite-backed local DAG,
   the same validator for the stable Scholia v0.6.2 language grammar, and shared storage:
-  - `plugins/codex/scholialang/` — Codex plugin
-  - `plugins/claude-code/scholialang/` — Claude Code plugin
-  - `plugins/ollama/scholialang/` — Ollama / local-model recipes for
+  - `plugins/antigravity/scholialang/` - Antigravity (`agy`) plugin
+  - `plugins/codex/scholialang/` - Codex plugin
+  - `plugins/claude-code/scholialang/` - Claude Code plugin
+  - `plugins/ollama/scholialang/` - Ollama / local-model recipes for
     Continue.dev, Cline, open-webui, and generic stdio hosts
 - a forwardable Claude Desktop MCP Bundle template under
   `plugins/claude-desktop/scholialang/`; build it with
@@ -64,6 +65,13 @@ Install the Claude Code plugin from the same marketplace:
 ```sh
 claude plugin marketplace add https://github.com/dougfirlabs/scholialang-mcp.git --scope user
 claude plugin install scholialang@scholialang-mcp --scope user
+```
+
+Install the Antigravity (`agy`) plugin directly from GitHub:
+
+```sh
+agy plugin install https://github.com/dougfirlabs/scholialang-mcp/tree/master/plugins/antigravity/scholialang
+agy plugin list
 ```
 
 Install the Python package only when you want the standalone atlas MCP server,
@@ -157,14 +165,15 @@ PYTHONPATH=src python3 -m scholialang_mcp codex-trace-config --repo-root /path/t
 
 ## Harness Plugins
 
-Three release-ready plugin trees ship with this repo, one per major
+Four release-ready plugin trees ship with this repo, one per major
 coding harness. Each plugin bundles the same stdio MCP server, the same
 local SQLite DAG store, the validator for the stable Scholia v0.6.2 grammar, and the
 same Codex rollout importer. Traces written in one harness are visible
-from the other two (shared `~/.scholialang/scholialang.sqlite3`).
+from the others (shared `~/.scholialang/scholialang.sqlite3`).
 
 | Harness | Tree | Install |
 | --- | --- | --- |
+| Antigravity (`agy`) | `plugins/antigravity/scholialang/` | `agy plugin install https://github.com/dougfirlabs/scholialang-mcp/tree/master/plugins/antigravity/scholialang` |
 | Codex | `plugins/codex/scholialang/` | `codex plugin marketplace add https://github.com/dougfirlabs/scholialang-mcp.git`, then `codex plugin add scholialang@scholialang-mcp` |
 | Claude Code | `plugins/claude-code/scholialang/` | `claude plugin marketplace add https://github.com/dougfirlabs/scholialang-mcp.git --scope user`, then `claude plugin install scholialang@scholialang-mcp --scope user` |
 | Ollama (Continue / Cline / open-webui / generic stdio) | `plugins/ollama/scholialang/` | Drop a snippet from `recipes/` into your harness config |

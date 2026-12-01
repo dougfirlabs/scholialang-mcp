@@ -41,6 +41,10 @@ def test_python_package_versions_and_dependency_are_aligned():
 def test_plugin_and_marketplace_versions_are_aligned():
     assert _json(".claude-plugin/marketplace.json")["metadata"]["version"] == PACKAGE_VERSION
     assert (
+        _json("plugins/antigravity/scholialang/plugin.json")["version"]
+        == PACKAGE_VERSION
+    )
+    assert (
         _json("plugins/claude-code/scholialang/.claude-plugin/plugin.json")["version"]
         == PACKAGE_VERSION
     )
@@ -51,7 +55,7 @@ def test_plugin_and_marketplace_versions_are_aligned():
 
     plugin_servers = [
         ROOT / "plugins" / host / "scholialang" / "scripts" / "scholialang_mcp_server.py"
-        for host in ("claude-code", "codex", "ollama")
+        for host in ("antigravity", "claude-code", "codex", "ollama")
     ]
     assert {
         _constant(server, "SERVER_VERSION")

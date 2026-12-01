@@ -1,0 +1,19 @@
+{
+  "scholialang": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/hooks/session_start.py",
+        "timeout": 15
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/hooks/stop.py",
+        "timeout": 15
+      }
+    ]
+  }
+}
