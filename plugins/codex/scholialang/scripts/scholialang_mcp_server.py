@@ -655,6 +655,10 @@ def tool_dag_add_atom(args):
     dag_id = dag_id_arg(args)
     conn = connect()
     try:
+        # Reserve the single SQLite writer before reading graph state. Cycle
+        # validation, atom-id allocation, ordinal allocation, and persistence
+        # must observe one serialized snapshot across concurrent hosts.
+        conn.execute("BEGIN IMMEDIATE")
         dag = load_dag_conn(conn, dag_id, args.get("project_path"))
         kind = normalize_kind(args.get("kind"))
         atom_id = args.get("atom_id") or new_atom_id(conn, dag_id, kind)
@@ -717,6 +721,9 @@ def tool_dag_link(args):
     dag_id = dag_id_arg(args)
     conn = connect()
     try:
+        # Reading before taking the write lock lets two callers approve
+        # opposite edges from the same stale graph and persist a cycle.
+        conn.execute("BEGIN IMMEDIATE")
         dag = load_dag_conn(conn, dag_id, args.get("project_path"))
         edge = add_edge(
             conn,

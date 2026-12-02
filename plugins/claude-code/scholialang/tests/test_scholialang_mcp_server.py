@@ -4,9 +4,11 @@ import json
 import os
 import sqlite3
 import tempfile
+import threading
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 
 SERVER_PATH = Path(__file__).resolve().parents[1] / "scripts" / "scholialang_mcp_server.py"
@@ -122,6 +124,56 @@ class ScholialangDagTests(unittest.TestCase):
                     "relation": "derived_from",
                 }
             )
+
+    def test_concurrent_opposite_links_cannot_persist_a_cycle(self):
+        dag_id = self.start_dag()
+        first = self.add_atom(dag_id, "Observation", "A")
+        second = self.add_atom(dag_id, "Observation", "B")
+        barrier = threading.Barrier(2)
+        original_add_edge = server.add_edge
+
+        def synchronized_add_edge(*args, **kwargs):
+            try:
+                barrier.wait(timeout=0.25)
+            except threading.BrokenBarrierError:
+                pass
+            return original_add_edge(*args, **kwargs)
+
+        errors = []
+
+        def link(from_id, to_id):
+            try:
+                server.tool_dag_link(
+                    {
+                        "dag_id": dag_id,
+                        "project_path": self.project_path,
+                        "from": from_id,
+                        "to": to_id,
+                    }
+                )
+            except Exception as exc:  # noqa: BLE001 - asserted below
+                errors.append(exc)
+
+        with mock.patch.object(server, "add_edge", side_effect=synchronized_add_edge):
+            threads = [
+                threading.Thread(target=link, args=(first, second)),
+                threading.Thread(target=link, args=(second, first)),
+            ]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(timeout=5)
+
+        self.assertTrue(all(not thread.is_alive() for thread in threads))
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("cycle", str(errors[0]))
+        dag = server.load_dag(dag_id, self.project_path)
+        opposing = [
+            edge
+            for edge in dag["edges"]
+            if {edge["from"], edge["to"]} == {first, second}
+        ]
+        self.assertEqual(len(opposing), 1, dag["edges"])
 
     def test_trace_aliases_use_dag_store(self):
         started = server.TOOLS["scholia.trace_start"]({"project_path": self.project_path, "title": "Alias"})
