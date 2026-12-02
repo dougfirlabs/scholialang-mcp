@@ -252,6 +252,9 @@ LSP scope in package 0.7.2:
 - Definition resolution order: workspace-relative file path,
   `path.py::symbol` path prefix, then Scholia atom id in the current document
   when that atom has a `location` attribute.
+- Full-document `didChange` synchronization with monotonically increasing
+  document versions; `didClose` drops the in-memory buffer so later reads use
+  the file on disk.
 - Package/server version 0.7.2, aligned with the reference implementation;
   stable v0.6.2 grammar validation and the additive fingerprint rule are
   exposed through the MCP lint tools rather than the LSP MVP.
