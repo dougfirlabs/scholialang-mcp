@@ -39,6 +39,37 @@ again returns the same session DAG rather than creating a duplicate.
 project root to disable for that repo. Explicit, user-requested tracing still
 works when auto-emit is off.
 
+## Call Shapes
+
+- Pass the trace's `dag_id` to every trace call (`scholia_dag_add_atom`,
+  `scholia_dag_link`, `scholia_dag_summary`, ...). `scholia_dag_start` and
+  `scholia_dag_ensure_session` return it and already create the trace `Goal`
+  (`Goal_0001`), so don't add a second Goal for the same objective.
+- One atom per call: `kind`, a one- or two-sentence `summary`, `links` to
+  earlier atoms, and `attributes` where shown below. Example:
+
+  ```json
+  {"dag_id": "<dag_id>", "kind": "Evidence",
+   "summary": "rules.py:3 uses < where the docstring says 'or below'.",
+   "attributes": {"for": "Hypothesis_0001", "polarity": "supports"},
+   "links": [{"to": "Observation_0002", "relation": "supports"}]}
+  ```
+
+- `Evidence` names the hypothesis it tests in `attributes`:
+  `{"for": "Hypothesis_0001", "polarity": "supports"}` (or `"refutes"`).
+  A link alone is not enough.
+- Reading files and running tests are `Observation`s, not `Action`s. Put the
+  paths in `files`.
+- An `Action` is a durable change, such as a file edit. Follow every Action
+  straight away with a `Finding` that records the result and links to it:
+  `"links": [{"to": "Action_0001", "relation": "derived_from"}]`.
+- A `Deciding` names the chosen path in one line. Follow it with a `Finding`
+  linked to it that records the choice.
+- End with a `Concluding` that has
+  `"attributes": {"for_goal": "Goal_0001", "status": "met"}` (or `"unmet"` /
+  `"partially_met"`). Start its summary with `REFER:<id of your main Finding>`
+  and link it to that Finding.
+
 ## When To Start Or Append
 
 - If the user asks to use Scholialang, track a trace, dogfood traces, summarize decisions, or preserve context, call `scholia_dag_start` for the current project if there is no active DAG. `scholia_dag_start` creates the trace-level `Goal` atom from the objective.

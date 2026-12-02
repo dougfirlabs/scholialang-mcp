@@ -20,7 +20,7 @@ from pathlib import Path
 PROTOCOL_VERSION = "2026-07-28"
 SUPPORTED_PROTOCOL_VERSIONS = ("2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26")
 SERVER_NAME = "scholialang"
-SERVER_VERSION = "0.7.2"
+SERVER_VERSION = "0.7.4"
 
 # MCP 2026-07-28 ``_meta`` keys (SEP-2575 / SEP-2322) and the error code for a
 # version the server does not support (-32022 per the 2026-07-28 error-code
@@ -655,6 +655,10 @@ def tool_dag_add_atom(args):
     dag_id = dag_id_arg(args)
     conn = connect()
     try:
+        # Reserve the single SQLite writer before reading graph state. Cycle
+        # validation, atom-id allocation, ordinal allocation, and persistence
+        # must observe one serialized snapshot across concurrent hosts.
+        conn.execute("BEGIN IMMEDIATE")
         dag = load_dag_conn(conn, dag_id, args.get("project_path"))
         kind = normalize_kind(args.get("kind"))
         atom_id = args.get("atom_id") or new_atom_id(conn, dag_id, kind)
@@ -717,6 +721,9 @@ def tool_dag_link(args):
     dag_id = dag_id_arg(args)
     conn = connect()
     try:
+        # Reading before taking the write lock lets two callers approve
+        # opposite edges from the same stale graph and persist a cycle.
+        conn.execute("BEGIN IMMEDIATE")
         dag = load_dag_conn(conn, dag_id, args.get("project_path"))
         edge = add_edge(
             conn,
@@ -1185,58 +1192,214 @@ def tool_dag_compact(args):
     return content_result(text, structured)
 
 
+# Export-time normalization (0.7.4). These helpers only re-express links the
+# model already recorded in the DAG; they never add atoms, edges, or claims.
+# Temporal relations are ordering, not result or support links (the
+# validator likewise refuses chronology alone as an Action result), so they
+# never drive a normalization.
+EXPORT_TEMPORAL_RELATIONS = {"before", "after"}
+EXPORT_RESULT_KINDS = {"Finding", "Concluding"}
+EXPORT_RESULT_PARENT_KINDS = {"Action", "Deciding"}
+EXPORT_REFER_TARGET_KINDS = {"Finding", "Observation", "Evidence"}
+EXPORT_POLARITY_RELATIONS = {"supports", "refutes"}
+# Same REFER target shape the vendored parser extracts; ids outside it (for
+# example hyphenated ids) cannot resolve, so normalization never adds them.
+_EXPORT_REFER_RE = re.compile(r"\bREFER:([A-Za-z0-9_]+)")
+_EXPORT_REFERABLE_ID_RE = re.compile(r"^[A-Za-z0-9_]+$")
+
+
+def _export_evidence_attrs(dag):
+    """Evidence ``for``/``polarity`` taken from its edge to a Hypothesis.
+
+    ``for`` is filled only when the Evidence has edges to exactly one
+    Hypothesis. ``polarity`` is filled only when those edges carry exactly
+    one of ``supports``/``refutes``; any other relation leaves it unset.
+    """
+    nodes = dag.get("nodes", {})
+    hyp_relations = {}
+    for edge in dag.get("edges", []):
+        source = nodes.get(edge["from"], {})
+        target = nodes.get(edge["to"], {})
+        if source.get("kind") == "Evidence" and target.get("kind") == "Hypothesis":
+            hyp_relations.setdefault(edge["from"], {}).setdefault(edge["to"], set()).add(edge.get("relation"))
+    derived = {}
+    for evidence_id, by_hyp in hyp_relations.items():
+        existing = nodes[evidence_id].get("attributes") or {}
+        if existing.get("for") or len(by_hyp) != 1:
+            continue
+        (hyp_id, relations), = by_hyp.items()
+        attrs = {"for": hyp_id}
+        polarities = relations & EXPORT_POLARITY_RELATIONS
+        if not existing.get("polarity") and len(polarities) == 1:
+            attrs["polarity"] = next(iter(polarities))
+        derived[evidence_id] = attrs
+    return derived
+
+
+def _export_result_parents(dag, explicit):
+    """Sole linked Finding/Concluding treated as an Action/Deciding result.
+
+    ``explicit`` maps child -> parent for ``records_result`` edges. A pair is
+    added only when the result comes later in the trace than its parent, the
+    two are linked by a non-temporal relation (either direction), the parent
+    has no explicit result, and each is the other's only candidate. A result
+    that is currently the next atom after a different Action is left in place
+    so normalization never takes an immediate-sibling result away from it.
+    """
+    nodes = dag.get("nodes", {})
+    order = [node_id for node_id in dag.get("order", []) if node_id in nodes]
+    position = {node_id: index for index, node_id in enumerate(order)}
+    parents_with_result = set(explicit.values())
+    candidates_by_parent = {}
+    candidates_by_child = {}
+    for edge in dag.get("edges", []):
+        if edge.get("relation") in EXPORT_TEMPORAL_RELATIONS or edge.get("relation") == "records_result":
+            continue
+        for child_id, parent_id in ((edge["from"], edge["to"]), (edge["to"], edge["from"])):
+            if (
+                nodes.get(child_id, {}).get("kind") in EXPORT_RESULT_KINDS
+                and nodes.get(parent_id, {}).get("kind") in EXPORT_RESULT_PARENT_KINDS
+                and child_id not in explicit
+                and parent_id not in parents_with_result
+                and position.get(child_id, -1) > position.get(parent_id, len(order))
+            ):
+                candidates_by_parent.setdefault(parent_id, set()).add(child_id)
+                candidates_by_child.setdefault(child_id, set()).add(parent_id)
+    # Rendered REFER targets per atom (outgoing edges + inline REFERs). A
+    # top-level Finding/Concluding may already be another Action's linked
+    # result through these; nesting it would hide it from that Action.
+    refers = {}
+    for edge in dag.get("edges", []):
+        refers.setdefault(edge["from"], set()).add(edge["to"])
+    for node_id in order:
+        node = nodes[node_id]
+        text = node.get("content") or node.get("summary") or ""
+        refers.setdefault(node_id, set()).update(_EXPORT_REFER_RE.findall(text))
+
+    def serves_other_action(child_id, parent_id):
+        for target in refers.get(child_id, ()):
+            kind = nodes.get(target, {}).get("kind")
+            if kind == "Action" and target != parent_id:
+                return True
+            if kind in {"Observation", "Evidence"} and any(
+                nodes.get(hop, {}).get("kind") == "Action" and hop != parent_id
+                for hop in refers.get(target, ())
+            ):
+                return True
+        return False
+
+    derived = {}
+    for parent_id, children in candidates_by_parent.items():
+        if len(children) != 1:
+            continue
+        child_id = next(iter(children))
+        if candidates_by_child.get(child_id) != {parent_id}:
+            continue
+        previous = order[position[child_id] - 1] if position[child_id] > 0 else None
+        if previous and previous != parent_id and nodes[previous].get("kind") == "Action":
+            continue
+        if serves_other_action(child_id, parent_id):
+            continue
+        derived[child_id] = parent_id
+    return derived
+
+
+def _export_concluding_refers(dag):
+    """Finding/Observation/Evidence atoms each Concluding is linked to.
+
+    Either edge direction counts; temporal relations do not. The caller adds
+    these only when the Concluding has no valid REFER of its own.
+    """
+    nodes = dag.get("nodes", {})
+    linked = {}
+    for edge in dag.get("edges", []):
+        if edge.get("relation") in EXPORT_TEMPORAL_RELATIONS:
+            continue
+        for concluding_id, other_id in ((edge["from"], edge["to"]), (edge["to"], edge["from"])):
+            if (
+                nodes.get(concluding_id, {}).get("kind") == "Concluding"
+                and nodes.get(other_id, {}).get("kind") in EXPORT_REFER_TARGET_KINDS
+                and _EXPORT_REFERABLE_ID_RE.match(other_id)
+            ):
+                linked.setdefault(concluding_id, []).append(other_id)
+    order = {node_id: index for index, node_id in enumerate(dag.get("order", []))}
+    return {
+        concluding_id: sorted(dict.fromkeys(targets), key=lambda target: order.get(target, len(order)))
+        for concluding_id, targets in linked.items()
+    }
+
+
+def export_dag_xml(dag):
+    root = ET.Element("Scholia")
+    step = ET.SubElement(root, "Step", {"id": "Step_export_01", "name": dag.get("title", "Exported DAG")})
+    nodes = dag.get("nodes", {})
+    child_parent = {}
+    reference_targets = {}
+    for edge in dag.get("edges", []):
+        source = nodes.get(edge["from"], {})
+        target = nodes.get(edge["to"], {})
+        if (
+            edge.get("relation") == "records_result"
+            and source.get("kind") in EXPORT_RESULT_KINDS
+            and target.get("kind") in EXPORT_RESULT_PARENT_KINDS
+        ):
+            child_parent[source["id"]] = target["id"]
+        else:
+            reference_targets.setdefault(source.get("id"), []).append(target.get("id"))
+    child_parent.update(_export_result_parents(dag, child_parent))
+    evidence_attrs = _export_evidence_attrs(dag)
+    concluding_links = _export_concluding_refers(dag)
+
+    goal_ids = [node_id for node_id in dag.get("order", []) if nodes[node_id].get("kind") == "Goal"]
+
+    def has_valid_refer(content):
+        return any(
+            nodes.get(target, {}).get("kind") in EXPORT_REFER_TARGET_KINDS
+            for target in _EXPORT_REFER_RE.findall(content)
+        )
+
+    def node_element(node_id):
+        node = nodes[node_id]
+        kind = node["kind"]
+        attrs = {"id": node_id}
+        for key, value in (node.get("attributes") or {}).items():
+            attrs[key] = ",".join(value) if isinstance(value, list) else str(value)
+        if kind == "Concluding" and not attrs.get("for_goal") and len(goal_ids) == 1:
+            attrs["for_goal"] = goal_ids[0]
+        if kind == "Evidence":
+            for key, value in evidence_attrs.get(node_id, {}).items():
+                attrs.setdefault(key, value)
+        elem = ET.Element(kind, attrs)
+        content = node.get("content") or node.get("summary") or ""
+        refs = [target for target in reference_targets.get(node_id, []) if target]
+        if kind == "Concluding" and attrs.get("for_goal") and "REFER:" not in content:
+            refs.append(attrs["for_goal"])
+        for target in dict.fromkeys(refs):
+            marker = f"REFER:{target}"
+            if marker not in content:
+                content = f"{content} {marker}".strip()
+        if kind == "Concluding" and not has_valid_refer(content):
+            for target in concluding_links.get(node_id, []):
+                content = f"{content} REFER:{target}".strip()
+        elem.text = content
+        for child_id, parent_id in child_parent.items():
+            if parent_id == node_id:
+                elem.append(node_element(child_id))
+        return elem
+
+    for node_id in dag.get("order", []):
+        if node_id not in child_parent:
+            step.append(node_element(node_id))
+    return ET.tostring(root, encoding="unicode")
+
+
 def tool_dag_export(args):
     dag = load_dag(dag_id_arg(args), args.get("project_path"))
     export_format = args.get("format", "markdown")
     if export_format == "json":
         text = json.dumps(dag, indent=2, sort_keys=True)
     elif export_format == "xml":
-        root = ET.Element("Scholia")
-        step = ET.SubElement(root, "Step", {"id": "Step_export_01", "name": dag.get("title", "Exported DAG")})
-        nodes = dag.get("nodes", {})
-        child_parent = {}
-        reference_targets = {}
-        for edge in dag.get("edges", []):
-            source = nodes.get(edge["from"], {})
-            target = nodes.get(edge["to"], {})
-            if (
-                edge.get("relation") == "records_result"
-                and source.get("kind") in {"Finding", "Concluding"}
-                and target.get("kind") in {"Action", "Deciding"}
-            ):
-                child_parent[source["id"]] = target["id"]
-            else:
-                reference_targets.setdefault(source.get("id"), []).append(target.get("id"))
-
-        goal_ids = [node_id for node_id in dag.get("order", []) if nodes[node_id].get("kind") == "Goal"]
-
-        def node_element(node_id):
-            node = nodes[node_id]
-            kind = node["kind"]
-            attrs = {"id": node_id}
-            for key, value in (node.get("attributes") or {}).items():
-                attrs[key] = ",".join(value) if isinstance(value, list) else str(value)
-            if kind == "Concluding" and not attrs.get("for_goal") and len(goal_ids) == 1:
-                attrs["for_goal"] = goal_ids[0]
-            elem = ET.Element(kind, attrs)
-            content = node.get("content") or node.get("summary") or ""
-            refs = [target for target in reference_targets.get(node_id, []) if target]
-            if kind == "Concluding" and attrs.get("for_goal") and "REFER:" not in content:
-                refs.append(attrs["for_goal"])
-            for target in dict.fromkeys(refs):
-                marker = f"REFER:{target}"
-                if marker not in content:
-                    content = f"{content} {marker}".strip()
-            elem.text = content
-            for child_id, parent_id in child_parent.items():
-                if parent_id == node_id:
-                    elem.append(node_element(child_id))
-            return elem
-
-        for node_id in dag.get("order", []):
-            if node_id not in child_parent:
-                step.append(node_element(node_id))
-        text = ET.tostring(root, encoding="unicode")
+        text = export_dag_xml(dag)
     else:
         lines = [build_summary(dag, 12), "", "## Nodes"]
         for node_id in dag.get("order", []):
@@ -1253,7 +1416,9 @@ def tool_dag_export(args):
     # Truncating machine-readable formats creates invalid JSON/XML. Their
     # integrity takes precedence over the display-oriented size hint.
     rendered = text if export_format in {"json", "xml"} else compact_text(text, int(args.get("max_chars", 20000)))
-    return content_result(rendered, {"dag_id": dag["dag_id"], "format": export_format})
+    # Hosts that surface only structuredContent must still receive the
+    # export itself; ``content`` mirrors the text part byte-for-byte.
+    return content_result(rendered, {"dag_id": dag["dag_id"], "format": export_format, "content": rendered})
 
 
 def tool_catalog(_args):

@@ -1,0 +1,219 @@
+{
+  "dag_id": "dag_20261121T132317Z_f42815bd",
+  "edges": [
+    {
+      "from": "Observation_0001",
+      "relation": "derived_from",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "refines",
+      "to": "Observation_0001"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Hypothesis_0001",
+      "relation": "derived_from",
+      "to": "Finding_0001"
+    },
+    {
+      "from": "Hypothesis_0001",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Evidence_0001",
+      "relation": "supports",
+      "to": "Hypothesis_0001"
+    },
+    {
+      "from": "Evidence_0001",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Deciding_0001",
+      "relation": "derived_from",
+      "to": "Hypothesis_0001"
+    },
+    {
+      "from": "Deciding_0001",
+      "relation": "derived_from",
+      "to": "Evidence_0001"
+    },
+    {
+      "from": "Deciding_0001",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Evidence_0002",
+      "relation": "supports",
+      "to": "Deciding_0001"
+    },
+    {
+      "from": "Evidence_0002",
+      "relation": "supports",
+      "to": "Hypothesis_0001"
+    },
+    {
+      "from": "Evidence_0002",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Evidence_0003",
+      "relation": "supports",
+      "to": "Deciding_0001"
+    },
+    {
+      "from": "Evidence_0003",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "refines",
+      "to": "Evidence_0003"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Evidence_0004",
+      "relation": "supports",
+      "to": "Deciding_0001"
+    },
+    {
+      "from": "Evidence_0004",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derived_from",
+      "to": "Evidence_0002"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derived_from",
+      "to": "Evidence_0003"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derived_from",
+      "to": "Evidence_0004"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derived_from",
+      "to": "Finding_0002"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derived_from",
+      "to": "Goal_0001"
+    }
+  ],
+  "nodes": {
+    "Concluding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Concluding_0001",
+      "kind": "Concluding",
+      "summary": "Concluding Concluding_0001 (redacted)"
+    },
+    "Deciding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0001",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0001 (redacted)"
+    },
+    "Evidence_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0001",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0001 (redacted)"
+    },
+    "Evidence_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0002",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0002 (redacted)"
+    },
+    "Evidence_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0003",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0003 (redacted)"
+    },
+    "Evidence_0004": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0004",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0004 (redacted)"
+    },
+    "Finding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0001",
+      "kind": "Finding",
+      "summary": "Finding Finding_0001 (redacted)"
+    },
+    "Finding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0002",
+      "kind": "Finding",
+      "summary": "Finding Finding_0002 (redacted)"
+    },
+    "Goal_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0001",
+      "kind": "Goal",
+      "summary": "Goal Goal_0001 (redacted)"
+    },
+    "Hypothesis_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Hypothesis_0001",
+      "kind": "Hypothesis",
+      "summary": "Hypothesis Hypothesis_0001 (redacted)"
+    },
+    "Observation_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0001",
+      "kind": "Observation",
+      "summary": "Observation Observation_0001 (redacted)"
+    }
+  },
+  "order": [
+    "Goal_0001",
+    "Observation_0001",
+    "Finding_0001",
+    "Hypothesis_0001",
+    "Evidence_0001",
+    "Deciding_0001",
+    "Evidence_0002",
+    "Evidence_0003",
+    "Finding_0002",
+    "Evidence_0004",
+    "Concluding_0001"
+  ],
+  "source": "redacted structural copy of real trace dag_20261121T132317Z_f42815bd (store copy, 2026-12-02); text replaced, ids/kinds/order/relations kept",
+  "title": "Redacted real trace"
+}

@@ -1,5 +1,45 @@
 # Changelog
 
+## v0.7.4
+
+Package/plugin release 0.7.4. The bundled validator stays at scholialang 0.7.2
+and the language grammar stays Scholia v0.6.2: no atom kinds, validator rules,
+accepted attribute values, export format, tool names or tool schemas changed.
+
+0.7.4 fills in what a trace's links already state when it exports (Evidence `for`/`polarity`, the REFER on Concluding, and the result recorded for an Action or Deciding), and returns exported text in the structured result. Traces whose atoms carry no links still fail validation; tools don't invent links.
+
+- XML export normalization: an Evidence with no `for` takes it from its link to
+  exactly one Hypothesis, and takes `polarity` only from a `supports`/`refutes` link; a
+  Finding or Concluding linked to an Action or Deciding counts as its recorded
+  result when it is the only candidate; a Concluding with no `REFER:` gains one
+  only to a Finding, Observation or Evidence it is already linked to.
+- `scholia_dag_export` also returns the exported text in the structured result
+  (`{dag_id, format, content}`).
+- Skill text for Claude Code and Codex gives concrete call shapes: pass
+  `dag_id`, a links example, Evidence attributes, reading or running tests as
+  Observations, and a Finding after every Action.
+- Fix a write race: `add_atom` and `link` reserve the SQLite writer before
+  reading graph state, so concurrent opposite links cannot persist a cycle.
+- LSP: keep open buffers in sync on `didChange`/`didClose`.
+- Exhaust capture: enforce the auto-emit opt-out on every capture pass; buffer
+  unterminated JSONL records and split UTF-8 on bytes.
+- Refresh root and host-plugin READMEs with explicit package/plugin 0.7.2 and
+  stable grammar v0.6.2 labels, including the current LSP scope.
+- Refresh the vendored conformance README and corpus from the same exact spec
+  commit, recording source hashes and including the six constraint fixtures.
+
+- Align the pinned spec with the core repository's current conformance revision
+  and run all six shared constraint-regression cases against the vendored 0.7.2
+  validator in the existing spec-parity gate, alongside fingerprint fixtures.
+
+### Planned for 0.7.5
+
+- Exhaust capture: capture-only DAGs emit Actions with no recorded result, so
+  those traces fail `action_recorded`; capture should record a result.
+- `scholia_dag_list`: a bounded metadata/count query, with `tags` decoded so
+  listed DAGs keep their tags.
+- Skill/prompt nudge: every Hypothesis gets an Evidence atom.
+
 ## v0.7.2
 
 - Repair the public DAG-to-grammar contract: XML exports now use canonical

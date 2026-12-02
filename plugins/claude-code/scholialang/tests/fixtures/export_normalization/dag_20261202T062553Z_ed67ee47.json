@@ -1,0 +1,154 @@
+{
+  "dag_id": "dag_20261202T062553Z_ed67ee47",
+  "edges": [
+    {
+      "from": "Deciding_0001",
+      "relation": "derived_from",
+      "to": "Observation_0001"
+    },
+    {
+      "from": "Deciding_0001",
+      "relation": "depends_on",
+      "to": "Goal_0002"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "supports",
+      "to": "Goal_0002"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "depends_on",
+      "to": "Deciding_0001"
+    },
+    {
+      "from": "Action_0001",
+      "relation": "derived_from",
+      "to": "Finding_0001"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "records_result",
+      "to": "Action_0001"
+    },
+    {
+      "from": "Action_0002",
+      "relation": "derived_from",
+      "to": "Finding_0002"
+    },
+    {
+      "from": "Finding_0003",
+      "relation": "records_result",
+      "to": "Action_0002"
+    },
+    {
+      "from": "Finding_0004",
+      "relation": "supports",
+      "to": "Finding_0003"
+    },
+    {
+      "from": "Deciding_0002",
+      "relation": "derived_from",
+      "to": "Finding_0004"
+    },
+    {
+      "from": "Deciding_0002",
+      "relation": "depends_on",
+      "to": "Goal_0002"
+    }
+  ],
+  "nodes": {
+    "Action_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0001",
+      "kind": "Action",
+      "summary": "Action Action_0001 (redacted)"
+    },
+    "Action_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0002",
+      "kind": "Action",
+      "summary": "Action Action_0002 (redacted)"
+    },
+    "Deciding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0001",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0001 (redacted)"
+    },
+    "Deciding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0002",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0002 (redacted)"
+    },
+    "Finding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0001",
+      "kind": "Finding",
+      "summary": "Finding Finding_0001 (redacted)"
+    },
+    "Finding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0002",
+      "kind": "Finding",
+      "summary": "Finding Finding_0002 (redacted)"
+    },
+    "Finding_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0003",
+      "kind": "Finding",
+      "summary": "Finding Finding_0003 (redacted)"
+    },
+    "Finding_0004": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0004",
+      "kind": "Finding",
+      "summary": "Finding Finding_0004 (redacted)"
+    },
+    "Goal_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0001",
+      "kind": "Goal",
+      "summary": "Goal Goal_0001 (redacted)"
+    },
+    "Goal_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0002",
+      "kind": "Goal",
+      "summary": "Goal Goal_0002 (redacted)"
+    },
+    "Observation_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0001",
+      "kind": "Observation",
+      "summary": "Observation Observation_0001 (redacted)"
+    }
+  },
+  "order": [
+    "Goal_0001",
+    "Goal_0002",
+    "Observation_0001",
+    "Deciding_0001",
+    "Finding_0001",
+    "Action_0001",
+    "Finding_0002",
+    "Action_0002",
+    "Finding_0003",
+    "Finding_0004",
+    "Deciding_0002"
+  ],
+  "source": "redacted structural copy of real trace dag_20261202T062553Z_ed67ee47 (store copy, 2026-12-02); text replaced, ids/kinds/order/relations kept",
+  "title": "Redacted real trace"
+}

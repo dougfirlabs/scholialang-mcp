@@ -1,0 +1,58 @@
+{
+  "dag_id": "dag_20261025T155224Z_01e83f87",
+  "edges": [
+    {
+      "from": "Concluding_0001",
+      "relation": "supports",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "derived_from",
+      "to": "Concluding_0001"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "derived_from",
+      "to": "Finding_0001"
+    }
+  ],
+  "nodes": {
+    "Concluding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Concluding_0001",
+      "kind": "Concluding",
+      "summary": "Concluding Concluding_0001 (redacted)"
+    },
+    "Finding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0001",
+      "kind": "Finding",
+      "summary": "Finding Finding_0001 (redacted)"
+    },
+    "Finding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0002",
+      "kind": "Finding",
+      "summary": "Finding Finding_0002 (redacted)"
+    },
+    "Goal_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0001",
+      "kind": "Goal",
+      "summary": "Goal Goal_0001 (redacted)"
+    }
+  },
+  "order": [
+    "Goal_0001",
+    "Concluding_0001",
+    "Finding_0001",
+    "Finding_0002"
+  ],
+  "source": "redacted structural copy of real trace dag_20261025T155224Z_01e83f87 (store copy, 2026-12-02); text replaced, ids/kinds/order/relations kept",
+  "title": "Redacted real trace"
+}
