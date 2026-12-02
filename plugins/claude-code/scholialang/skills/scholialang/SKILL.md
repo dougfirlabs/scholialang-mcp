@@ -76,5 +76,7 @@ root. If unavailable, omit it and the MCP server will use its global store.
 5. `scholia_lint_snippet` (mode='full') before persisting a trace fragment the user authored.
 6. `scholia_dag_frontier` and `scholia_dag_summary` when resuming work.
 7. `scholia_dag_neighbors` for focused recall around one atom.
-8. `scholia_dag_search` to locate prior decisions or findings.
+8. `scholia_dag_search` to locate prior decisions or findings. Pass `dag_id` to search one trace,
+   or `project_path` to search this project's traces. Search never crosses projects unless you
+   pass `all_projects=true`.
 9. `scholia_dag_export` only when the user asks for a sharable artifact.

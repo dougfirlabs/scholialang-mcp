@@ -47,7 +47,7 @@
     },
     {
       "name": "scholia_dag_search",
-      "description": "Search local Scholialang traces and decisions."
+      "description": "Search one Scholialang trace or the current project's traces."
     },
     {
       "name": "scholia_lint_snippet",
