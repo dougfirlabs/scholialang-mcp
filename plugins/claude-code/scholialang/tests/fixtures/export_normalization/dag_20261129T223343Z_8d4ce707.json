@@ -1,0 +1,180 @@
+{
+  "dag_id": "dag_20261129T223343Z_8d4ce707",
+  "edges": [
+    {
+      "from": "Hypothesis_0001",
+      "relation": "derives_from",
+      "to": "Observation_0001"
+    },
+    {
+      "from": "Observation_0002",
+      "relation": "supports",
+      "to": "Hypothesis_0001"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "confirms",
+      "to": "Hypothesis_0001"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "derives_from",
+      "to": "Finding_0001"
+    },
+    {
+      "from": "Finding_0003",
+      "relation": "extends",
+      "to": "Finding_0002"
+    },
+    {
+      "from": "Evidence_0001",
+      "relation": "confirms",
+      "to": "Hypothesis_0001"
+    },
+    {
+      "from": "Finding_0004",
+      "relation": "extends",
+      "to": "Evidence_0001"
+    },
+    {
+      "from": "Evidence_0002",
+      "relation": "extends",
+      "to": "Finding_0004"
+    },
+    {
+      "from": "Finding_0005",
+      "relation": "extends",
+      "to": "Finding_0004"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derives_from",
+      "to": "Finding_0005"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derives_from",
+      "to": "Evidence_0002"
+    },
+    {
+      "from": "Concluding_0001",
+      "relation": "derives_from",
+      "to": "Finding_0003"
+    },
+    {
+      "from": "Action_0001",
+      "relation": "follows",
+      "to": "Concluding_0001"
+    }
+  ],
+  "nodes": {
+    "Action_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0001",
+      "kind": "Action",
+      "summary": "Action Action_0001 (redacted)"
+    },
+    "Concluding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Concluding_0001",
+      "kind": "Concluding",
+      "summary": "Concluding Concluding_0001 (redacted)"
+    },
+    "Evidence_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0001",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0001 (redacted)"
+    },
+    "Evidence_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0002",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0002 (redacted)"
+    },
+    "Finding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0001",
+      "kind": "Finding",
+      "summary": "Finding Finding_0001 (redacted)"
+    },
+    "Finding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0002",
+      "kind": "Finding",
+      "summary": "Finding Finding_0002 (redacted)"
+    },
+    "Finding_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0003",
+      "kind": "Finding",
+      "summary": "Finding Finding_0003 (redacted)"
+    },
+    "Finding_0004": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0004",
+      "kind": "Finding",
+      "summary": "Finding Finding_0004 (redacted)"
+    },
+    "Finding_0005": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0005",
+      "kind": "Finding",
+      "summary": "Finding Finding_0005 (redacted)"
+    },
+    "Goal_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0001",
+      "kind": "Goal",
+      "summary": "Goal Goal_0001 (redacted)"
+    },
+    "Hypothesis_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Hypothesis_0001",
+      "kind": "Hypothesis",
+      "summary": "Hypothesis Hypothesis_0001 (redacted)"
+    },
+    "Observation_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0001",
+      "kind": "Observation",
+      "summary": "Observation Observation_0001 (redacted)"
+    },
+    "Observation_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0002",
+      "kind": "Observation",
+      "summary": "Observation Observation_0002 (redacted)"
+    }
+  },
+  "order": [
+    "Goal_0001",
+    "Observation_0001",
+    "Hypothesis_0001",
+    "Observation_0002",
+    "Finding_0001",
+    "Finding_0002",
+    "Finding_0003",
+    "Evidence_0001",
+    "Finding_0004",
+    "Evidence_0002",
+    "Finding_0005",
+    "Concluding_0001",
+    "Action_0001"
+  ],
+  "source": "redacted structural copy of real trace dag_20261129T223343Z_8d4ce707 (store copy, 2026-12-02); text replaced, ids/kinds/order/relations kept",
+  "title": "Redacted real trace"
+}

@@ -1,0 +1,411 @@
+{
+  "dag_id": "dag_20261116T164407Z_55fe6dda",
+  "edges": [
+    {
+      "from": "Action_0001",
+      "relation": "depends_on",
+      "to": "Goal_0001"
+    },
+    {
+      "from": "Deciding_0001",
+      "relation": "derived_from",
+      "to": "Action_0001"
+    },
+    {
+      "from": "Deciding_0002",
+      "relation": "derived_from",
+      "to": "Action_0001"
+    },
+    {
+      "from": "Observation_0001",
+      "relation": "depends_on",
+      "to": "Action_0001"
+    },
+    {
+      "from": "Observation_0001",
+      "relation": "depends_on",
+      "to": "Deciding_0002"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "derived_from",
+      "to": "Observation_0001"
+    },
+    {
+      "from": "Finding_0001",
+      "relation": "depends_on",
+      "to": "Deciding_0002"
+    },
+    {
+      "from": "Action_0002",
+      "relation": "derived_from",
+      "to": "Finding_0001"
+    },
+    {
+      "from": "Handoff_0001",
+      "relation": "derived_from",
+      "to": "Action_0002"
+    },
+    {
+      "from": "Handoff_0002",
+      "relation": "derived_from",
+      "to": "Handoff_0001"
+    },
+    {
+      "from": "Handoff_0002",
+      "relation": "derived_from",
+      "to": "Deciding_0001"
+    },
+    {
+      "from": "Deciding_0003",
+      "relation": "derived_from",
+      "to": "Handoff_0002"
+    },
+    {
+      "from": "Action_0003",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Action_0004",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Observation_0002",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Observation_0002",
+      "relation": "derived_from",
+      "to": "Action_0003"
+    },
+    {
+      "from": "Observation_0003",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Observation_0003",
+      "relation": "derived_from",
+      "to": "Action_0003"
+    },
+    {
+      "from": "Observation_0004",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Observation_0004",
+      "relation": "derived_from",
+      "to": "Action_0003"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Finding_0002",
+      "relation": "derived_from",
+      "to": "Observation_0002"
+    },
+    {
+      "from": "Finding_0003",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Finding_0003",
+      "relation": "derived_from",
+      "to": "Observation_0003"
+    },
+    {
+      "from": "Finding_0004",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Finding_0004",
+      "relation": "derived_from",
+      "to": "Observation_0004"
+    },
+    {
+      "from": "Finding_0005",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Finding_0005",
+      "relation": "derived_from",
+      "to": "Observation_0003"
+    },
+    {
+      "from": "Handoff_0003",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Handoff_0003",
+      "relation": "derived_from",
+      "to": "Finding_0002"
+    },
+    {
+      "from": "Handoff_0003",
+      "relation": "derived_from",
+      "to": "Finding_0003"
+    },
+    {
+      "from": "Handoff_0003",
+      "relation": "derived_from",
+      "to": "Finding_0004"
+    },
+    {
+      "from": "Finding_0006",
+      "relation": "derived_from",
+      "to": "Handoff_0003"
+    },
+    {
+      "from": "Finding_0006",
+      "relation": "derived_from",
+      "to": "Deciding_0003"
+    },
+    {
+      "from": "Action_0005",
+      "relation": "derived_from",
+      "to": "Finding_0006"
+    },
+    {
+      "from": "Action_0005",
+      "relation": "derived_from",
+      "to": "Finding_0002"
+    },
+    {
+      "from": "Review_0001",
+      "relation": "refers",
+      "to": "Action_0005"
+    },
+    {
+      "from": "Finding_0007",
+      "relation": "refers",
+      "to": "Review_0001"
+    },
+    {
+      "from": "Finding_0007",
+      "relation": "refers",
+      "to": "Action_0005"
+    },
+    {
+      "from": "Review_0002",
+      "relation": "derived_from",
+      "to": "Action_0005"
+    }
+  ],
+  "nodes": {
+    "Action_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0001",
+      "kind": "Action",
+      "summary": "Action Action_0001 (redacted)"
+    },
+    "Action_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0002",
+      "kind": "Action",
+      "summary": "Action Action_0002 (redacted)"
+    },
+    "Action_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0003",
+      "kind": "Action",
+      "summary": "Action Action_0003 (redacted)"
+    },
+    "Action_0004": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0004",
+      "kind": "Action",
+      "summary": "Action Action_0004 (redacted)"
+    },
+    "Action_0005": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0005",
+      "kind": "Action",
+      "summary": "Action Action_0005 (redacted)"
+    },
+    "Deciding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0001",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0001 (redacted)"
+    },
+    "Deciding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0002",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0002 (redacted)"
+    },
+    "Deciding_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0003",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0003 (redacted)"
+    },
+    "Finding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0001",
+      "kind": "Finding",
+      "summary": "Finding Finding_0001 (redacted)"
+    },
+    "Finding_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0002",
+      "kind": "Finding",
+      "summary": "Finding Finding_0002 (redacted)"
+    },
+    "Finding_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0003",
+      "kind": "Finding",
+      "summary": "Finding Finding_0003 (redacted)"
+    },
+    "Finding_0004": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0004",
+      "kind": "Finding",
+      "summary": "Finding Finding_0004 (redacted)"
+    },
+    "Finding_0005": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0005",
+      "kind": "Finding",
+      "summary": "Finding Finding_0005 (redacted)"
+    },
+    "Finding_0006": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0006",
+      "kind": "Finding",
+      "summary": "Finding Finding_0006 (redacted)"
+    },
+    "Finding_0007": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0007",
+      "kind": "Finding",
+      "summary": "Finding Finding_0007 (redacted)"
+    },
+    "Goal_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0001",
+      "kind": "Goal",
+      "summary": "Goal Goal_0001 (redacted)"
+    },
+    "Handoff_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Handoff_0001",
+      "kind": "Handoff",
+      "summary": "Handoff Handoff_0001 (redacted)"
+    },
+    "Handoff_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Handoff_0002",
+      "kind": "Handoff",
+      "summary": "Handoff Handoff_0002 (redacted)"
+    },
+    "Handoff_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Handoff_0003",
+      "kind": "Handoff",
+      "summary": "Handoff Handoff_0003 (redacted)"
+    },
+    "Observation_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0001",
+      "kind": "Observation",
+      "summary": "Observation Observation_0001 (redacted)"
+    },
+    "Observation_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0002",
+      "kind": "Observation",
+      "summary": "Observation Observation_0002 (redacted)"
+    },
+    "Observation_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0003",
+      "kind": "Observation",
+      "summary": "Observation Observation_0003 (redacted)"
+    },
+    "Observation_0004": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0004",
+      "kind": "Observation",
+      "summary": "Observation Observation_0004 (redacted)"
+    },
+    "Review_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Review_0001",
+      "kind": "Review",
+      "summary": "Review Review_0001 (redacted)"
+    },
+    "Review_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Review_0002",
+      "kind": "Review",
+      "summary": "Review Review_0002 (redacted)"
+    }
+  },
+  "order": [
+    "Goal_0001",
+    "Action_0001",
+    "Deciding_0001",
+    "Deciding_0002",
+    "Observation_0001",
+    "Finding_0001",
+    "Action_0002",
+    "Handoff_0001",
+    "Handoff_0002",
+    "Deciding_0003",
+    "Action_0003",
+    "Action_0004",
+    "Observation_0002",
+    "Observation_0003",
+    "Observation_0004",
+    "Finding_0002",
+    "Finding_0003",
+    "Finding_0004",
+    "Finding_0005",
+    "Handoff_0003",
+    "Finding_0006",
+    "Action_0005",
+    "Review_0001",
+    "Finding_0007",
+    "Review_0002"
+  ],
+  "source": "redacted structural copy of real trace dag_20261116T164407Z_55fe6dda (store copy, 2026-12-02); text replaced, ids/kinds/order/relations kept",
+  "title": "Redacted real trace"
+}
