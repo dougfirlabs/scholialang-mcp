@@ -39,7 +39,7 @@ language model, parser, validator, and serializers. This package depends on
 `scholialang>=0.7.2,<0.8` and tracks the `scholialang-spec` additive
 `fingerprint=` contract (over the v0.6.2 shared conformance corpus).
 
-> **Two version axes:** `0.7.4` is the Python package/plugin release. `v0.6.2`
+> **Two version axes:** `0.7.5` is the Python package/plugin release. `v0.6.2`
 > is the stable Scholia language grammar it implements. References to “v0.6”
 > in grammar documentation do not mean that an older `0.6.x` package is
 > installed. Public UI and bundle copy should always name both axes.
@@ -118,7 +118,7 @@ licensed separately under CC-BY-4.0.
 Artifacts are read from a generic `.scholia-atlas/` directory when present.
 Missing artifacts return structured `not_generated_yet` responses so host
 agents can fall back to ordinary file reads. Regeneration is host-specific in
-package 0.7.4 and returns `regenerate_unavailable` unless a host adapter enables it.
+package 0.7.5 and returns `regenerate_unavailable` unless a host adapter enables it.
 
 ### Codex Atlas MCP Snippet
 
@@ -243,7 +243,7 @@ Run the LSP server:
 python -m scholialang_mcp.lsp --workspace-root /path/to/repo
 ```
 
-LSP scope in package 0.7.4:
+LSP scope in package 0.7.5:
 
 - Hover over `location="path:start:end"` attributes and show the referenced
   source span.
@@ -255,7 +255,7 @@ LSP scope in package 0.7.4:
 - Full-document `didChange` synchronization with monotonically increasing
   document versions; `didClose` drops the in-memory buffer so later reads use
   the file on disk.
-- Package/server version 0.7.4, validating with the 0.7.2 reference validator;
+- Package/server version 0.7.5, validating with the 0.7.2 reference validator;
   stable v0.6.2 grammar validation and the additive fingerprint rule are
   exposed through the MCP lint tools rather than the LSP MVP.
 

@@ -112,5 +112,7 @@ root. If unavailable, omit it and the MCP server will use its global store.
 4. `scholia_dag_link` when a relationship becomes clear after both nodes exist.
 5. `scholia_dag_frontier` and `scholia_dag_summary` when resuming work.
 6. `scholia_dag_neighbors` for focused recall around one atom.
-7. `scholia_dag_search` to locate prior decisions or findings.
+7. `scholia_dag_search` to locate prior decisions or findings. Pass `dag_id` to search one trace,
+   or `project_path` to search this project's traces. Search never crosses projects unless you
+   pass `all_projects=true`.
 8. `scholia_dag_export` only when the user asks for a sharable artifact.
