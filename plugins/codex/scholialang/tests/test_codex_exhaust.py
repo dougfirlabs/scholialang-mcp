@@ -373,6 +373,38 @@ class WatcherTests(_HomeCase):
         )
         self.assertEqual(appended, 0)
 
+    def test_cached_rollout_pauses_on_live_optout_and_resumes_without_skipping(self):
+        rollout_path = Path(self.tempdir.name) / "live-optout.jsonl"
+        rollout_path.write_text(_lines()[0] + "\n", encoding="utf-8")
+        rollout = {
+            "session_id": "live-optout",
+            "project_path": self.project,
+            "rollout_path": str(rollout_path),
+        }
+        self.assertEqual(
+            watcher.sync_rollout(self.tempdir.name, rollout, max_events=2000),
+            1,
+        )
+        state_path = watcher.rollout_state_path(self.tempdir.name, "live-optout")
+        before = watcher.load_state(state_path)
+        self.assertEqual(before["last_line"], 1)
+
+        (Path(self.project) / ".scholia-off").write_text("", encoding="utf-8")
+        with rollout_path.open("a", encoding="utf-8") as stream:
+            stream.write(_lines()[1] + "\n")
+        self.assertEqual(
+            watcher.sync_rollout(self.tempdir.name, rollout, max_events=2000),
+            0,
+        )
+        self.assertEqual(watcher.load_state(state_path)["last_line"], 1)
+
+        (Path(self.project) / ".scholia-off").unlink()
+        self.assertEqual(
+            watcher.sync_rollout(self.tempdir.name, rollout, max_events=2000),
+            1,
+        )
+        self.assertEqual(watcher.load_state(state_path)["last_line"], 2)
+
     def test_entrypoint_trigger_never_raises(self):
         # The Codex entrypoint boot trigger is best-effort; disabled -> no spawn,
         # no raise, and the shared server is left untouched (byte-parity).
