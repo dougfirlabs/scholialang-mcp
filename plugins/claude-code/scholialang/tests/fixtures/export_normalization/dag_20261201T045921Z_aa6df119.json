@@ -1,0 +1,82 @@
+{
+  "dag_id": "dag_20261201T045921Z_aa6df119",
+  "edges": [],
+  "nodes": {
+    "Action_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Action_0001",
+      "kind": "Action",
+      "summary": "Action Action_0001 (redacted)"
+    },
+    "Concluding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Concluding_0001",
+      "kind": "Concluding",
+      "summary": "Concluding Concluding_0001 (redacted)"
+    },
+    "Deciding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Deciding_0001",
+      "kind": "Deciding",
+      "summary": "Deciding Deciding_0001 (redacted)"
+    },
+    "Evidence_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0001",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0001 (redacted)"
+    },
+    "Evidence_0002": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0002",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0002 (redacted)"
+    },
+    "Evidence_0003": {
+      "attributes": {},
+      "content": "",
+      "id": "Evidence_0003",
+      "kind": "Evidence",
+      "summary": "Evidence Evidence_0003 (redacted)"
+    },
+    "Finding_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Finding_0001",
+      "kind": "Finding",
+      "summary": "Finding Finding_0001 (redacted)"
+    },
+    "Goal_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Goal_0001",
+      "kind": "Goal",
+      "summary": "Goal Goal_0001 (redacted)"
+    },
+    "Observation_0001": {
+      "attributes": {},
+      "content": "",
+      "id": "Observation_0001",
+      "kind": "Observation",
+      "summary": "Observation Observation_0001 (redacted)"
+    }
+  },
+  "order": [
+    "Goal_0001",
+    "Observation_0001",
+    "Deciding_0001",
+    "Action_0001",
+    "Finding_0001",
+    "Evidence_0001",
+    "Evidence_0002",
+    "Evidence_0003",
+    "Concluding_0001"
+  ],
+  "source": "redacted structural copy of real trace dag_20261201T045921Z_aa6df119 (store copy, 2026-12-02); text replaced, ids/kinds/order/relations kept",
+  "title": "Redacted real trace"
+}
