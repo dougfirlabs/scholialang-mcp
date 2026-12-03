@@ -20,7 +20,7 @@ from pathlib import Path
 PROTOCOL_VERSION = "2026-07-28"
 SUPPORTED_PROTOCOL_VERSIONS = ("2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26")
 SERVER_NAME = "scholialang"
-SERVER_VERSION = "0.7.4"
+SERVER_VERSION = "0.7.5"
 
 # MCP 2026-07-28 ``_meta`` keys (SEP-2575 / SEP-2322) and the error code for a
 # version the server does not support (-32022 per the 2026-07-28 error-code
@@ -1042,6 +1042,25 @@ def all_dags(project_path=None):
         conn.close()
 
 
+def project_dags(project_path=None):
+    """Return only the DAGs of one project.
+
+    Unlike ``all_dags``, a missing or empty ``project_path`` resolves to the
+    default project exactly as ``scholia_dag_start`` does (``project_info``),
+    never to every project in the store.
+    """
+    conn = connect()
+    try:
+        info = project_info(project_path)
+        rows = conn.execute(
+            "SELECT * FROM dags WHERE project_key = ? ORDER BY updated_at DESC",
+            (info["project_key"],),
+        ).fetchall()
+        return [row_to_dag(conn, row) for row in rows]
+    finally:
+        conn.close()
+
+
 def tool_dag_list(args):
     limit = int(args.get("limit", 10))
     items = [dag_metadata(dag) for dag in all_dags(args.get("project_path"))[:limit]]
@@ -1154,8 +1173,24 @@ def tool_dag_frontier(args):
 def tool_dag_search(args):
     query = require_str(args, "query").lower()
     limit = int(args.get("limit", 20))
+    project_path = args.get("project_path")
+    all_projects = args.get("all_projects", False)
+    if not isinstance(all_projects, bool):
+        raise ValueError("all_projects must be a boolean")
+    # Scope, narrowest first: one DAG; else every project only on explicit
+    # opt-in; else the current (default-resolved) project. Never fall through
+    # to the whole store, so one project's trace cannot leak into another's.
+    if args.get("dag_id") or args.get("trace_id"):
+        dags = [load_dag(dag_id_arg(args), project_path)]
+        scope = "dag"
+    elif all_projects:
+        dags = all_dags(None)
+        scope = "all_projects"
+    else:
+        dags = project_dags(project_path)
+        scope = "project"
     matches = []
-    for dag in all_dags(args.get("project_path")):
+    for dag in dags:
         if query in json.dumps(dag_metadata(dag)).lower():
             matches.append({"dag_id": dag["dag_id"], "title": dag.get("title"), "match": "dag metadata"})
         for node_id in dag.get("order", []):
@@ -1166,7 +1201,7 @@ def tool_dag_search(args):
                     break
         if len(matches) >= limit:
             break
-    structured = {"query": query, "matches": matches[:limit]}
+    structured = {"query": query, "scope": scope, "matches": matches[:limit]}
     return content_result(json.dumps(structured, indent=2, sort_keys=True), structured)
 
 
@@ -2588,7 +2623,20 @@ def tool_schema(name):
     if name.endswith("dag_frontier"):
         return schema({**common_dag, "kinds": {"type": "array", "items": {"type": "string"}}, "limit": {"type": "integer"}})
     if name.endswith("dag_search") or name.endswith("trace_search"):
-        return schema({"query": {"type": "string"}, "project_path": {"type": "string"}, "limit": {"type": "integer"}}, ["query"])
+        return schema({
+            "query": {"type": "string"},
+            "dag_id": {"type": "string", "description": "Search only this DAG."},
+            "trace_id": {"type": "string", "description": "Alias for dag_id."},
+            "project_path": {
+                "type": "string",
+                "description": "Search only this project's DAGs. Omitted or empty means the default project, as for scholia_dag_start.",
+            },
+            "all_projects": {
+                "type": "boolean",
+                "description": "Opt in to searching every project in the local store. Default false.",
+            },
+            "limit": {"type": "integer"},
+        }, ["query"])
     if name.endswith("dag_export") or name.endswith("trace_export"):
         return schema({**common_dag, "format": {"type": "string", "enum": ["markdown", "json", "xml"]}, "max_chars": {"type": "integer"}})
     if name.endswith("codex_import_thread"):
@@ -2632,7 +2680,7 @@ def list_tools():
         "scholia_dag_read": "Read bounded DAG metadata, nodes, and edges.",
         "scholia_dag_neighbors": "Read a bounded neighborhood around one atom.",
         "scholia_dag_frontier": "Return current graph frontier nodes.",
-        "scholia_dag_search": "Search local DAG metadata and atoms.",
+        "scholia_dag_search": "Search DAG metadata and atoms in one DAG (dag_id) or in one project (project_path; default project when omitted). Pass all_projects=true to search every project.",
         "scholia_dag_compact": "Store and return a compact graph summary.",
         "scholia_dag_export": "Export a DAG as markdown, JSON, or XML.",
         "scholia_codex_import_thread": "Import a Codex rollout JSONL as an event-sourced Scholialang exhaust DAG.",

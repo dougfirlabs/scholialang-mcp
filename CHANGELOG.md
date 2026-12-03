@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.7.5
+
+Patch release 0.7.5. The bundled validator stays at scholialang 0.7.2 and the
+language grammar stays Scholia v0.6.2. Behaviour change: search is now
+project-scoped by default.
+
+- `scholia_dag_search` / `scholia_trace_search` no longer ignore `dag_id`.
+  With `dag_id` (or `trace_id`) they search only that DAG (unknown → "dag not
+  found"). Without it they search only the current project, and an omitted or
+  empty `project_path` means the default project, as for `scholia_dag_start`.
+  Searching every project needs the new opt-in `all_projects: true`.
+- The search input schema adds `dag_id`, `trace_id` and `all_projects`, and the
+  structured result adds `scope`.
+- Claude Code and Codex skill text: pass `dag_id` or `project_path` when
+  searching.
+- Notes: [docs/release/0.7.5-release-notes.md](docs/release/0.7.5-release-notes.md).
+
 ## v0.7.4
 
 Package/plugin release 0.7.4. The bundled validator stays at scholialang 0.7.2

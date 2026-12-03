@@ -1,6 +1,6 @@
 # Scholialang for Claude Desktop
 
-Current package/plugin release: **0.7.4**. The bundled validator implements
+Current package/plugin release: **0.7.5**. The bundled validator implements
 the stable **Scholia v0.6.2 grammar**, the approved additive `fingerprint=`
 contract, and the 0.7.2 constraint-validation fixes.
 
@@ -43,7 +43,7 @@ reviewed source material.
 From the repository root:
 
 ```sh
-python3 scripts/build_claude_desktop_mcpb.py --output dist/scholialang-claude-desktop-0.7.4.mcpb
+python3 scripts/build_claude_desktop_mcpb.py --output dist/scholialang-claude-desktop-0.7.5.mcpb
 ```
 
 The build stages the canonical stdio server and vendored validator, validates

@@ -535,7 +535,7 @@ class PublicDagContractRegressionTests(unittest.TestCase):
 
     def test_catalog_distinguishes_package_release_from_language_grammar(self):
         catalog = server.tool_catalog({})["structuredContent"]
-        self.assertEqual(catalog["package_version"], "0.7.4")
+        self.assertEqual(catalog["package_version"], "0.7.5")
         self.assertEqual(catalog["language_grammar_version"], "0.6.2")
 
     def test_add_atom_schema_is_closed_and_preserves_atom_attributes(self):
